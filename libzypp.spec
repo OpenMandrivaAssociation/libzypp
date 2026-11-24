@@ -5,12 +5,12 @@
 # (and libzypp-tui is created first)
 %define _disable_ld_no_undefined 1
 
-%global optflags %{optflags} -DPROTOBUF_USE_DLLS -DLIBSOLV_SOLVABLE_PREPEND_DEP
+%global optflags %{optflags} -DLIBSOLV_SOLVABLE_PREPEND_DEP
 
 Summary:	Software management engine
 Name:		libzypp
-Version:	17.38.14
-Release:	3
+Version:	17.38.17
+Release:	1
 Source0:	https://github.com/openSUSE/libzypp/archive/%{version}/%{name}-%{version}.tar.gz
 License:	GPLv2+ with extra permission to link to OpenSSL
 Group:		System/Libraries
@@ -22,22 +22,21 @@ BuildRequires:	gettext
 BuildRequires:	ninja
 BuildRequires:	doxygen
 BuildRequires:	boost-devel
-BuildRequires:	pkgconfig(libsolv)
+BuildRequires:	pkgconfig(libsolv) >= 0.7.40
 BuildRequires:	graphviz
 BuildRequires:	nginx
 BuildRequires:	fcgi-devel
-BuildRequires:	cmake(absl)
 BuildRequires:	pkgconfig(rpm)
 BuildRequires:	pkgconfig(libxml-2.0)
 BuildRequires:	pkgconfig(expat)
 BuildRequires:	pkgconfig(libcurl)
-BuildRequires:  pkgconfig(protobuf)
 BuildRequires:	pkgconfig(openssl)
 BuildRequires:	pkgconfig(libudev)
 BuildRequires:	pkgconfig(gpgme)
 BuildRequires:	pkgconfig(libproxy-1.0)
 BuildRequires:	pkgconfig(yaml-cpp)
 BuildRequires:	pkgconfig(sigc++-2.0)
+BuildRequires:	pkgconfig(glib-2.0)
 BuildRequires:	pkgconfig(zck)
 BuildRequires:	pkgconfig(libzstd)
 BuildRequires:	pkgconfig(readline)
@@ -52,7 +51,6 @@ libzypp-17.16.0-omv-extra-arches.patch
 libzypp-17.31.18-boost-1.83.patch
 libzypp-17.31.18-clang.patch
 libzypp-workaround-threaded-libxml.patch
-libzypp-17.37.18-linkage.patch
 
 %description
 ZYpp is a Linux software management engine that powers products like
@@ -85,7 +83,6 @@ Development files (Headers etc.) for %{name}.
 	-DENABLE_BUILD_TRANS=ON \
 	-DENABLE_ZCHUNK_COMPRESSION:BOOL=ON \
 	-DENABLE_ZSTD_COMPRESSION:BOOL=ON \
-	-DEXPORT_NG_API:BOOL=ON \
 	-DDISABLE_MEDIABACKEND_TESTS:BOOL=ON \
 	-DZYPPCONFDIR=%{_sysconfdir} \
 	-G Ninja
